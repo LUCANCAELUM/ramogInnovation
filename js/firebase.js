@@ -1,6 +1,3 @@
-import { initializeApp } from 'firebase/app';
-import { getFirestore, collection, addDoc, doc, getDocFromServer, setDoc } from 'firebase/firestore';
-
 const firebaseConfig = {
   projectId: "gen-lang-client-0524071957",
   appId: "1:654434089611:web:b2d7c2d7a7ab8ae1b0b28e",
@@ -14,19 +11,28 @@ const firebaseConfig = {
   recaptchaSiteKey: ""
 };
 
-const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+let app = null;
+if (window.firebase) {
+  if (!window.firebase.apps.length) {
+    app = window.firebase.initializeApp(firebaseConfig);
+  } else {
+    app = window.firebase.app();
+  }
+}
+
+export const db = (window.firebase && app) ? window.firebase.firestore(app, firebaseConfig.firestoreDatabaseId) : null;
 
 // Test connection and seed connection doc if missing
 export async function testFirestoreConnection() {
+  if (!db) return;
   try {
-    const ref = doc(db, 'test', 'connection');
-    await getDocFromServer(ref);
+    const ref = db.collection('test').doc('connection');
+    await ref.get();
   } catch (err) {
     if (err.code === 'permission-denied' || err.code === 'not-found') {
       try {
-        const ref = doc(db, 'test', 'connection');
-        await setDoc(ref, { active: true, updatedAt: new Date().toISOString() });
+        const ref = db.collection('test').doc('connection');
+        await ref.set({ active: true, updatedAt: new Date().toISOString() });
       } catch {
         // ignore setup failure if offline
       }
@@ -46,9 +52,12 @@ export function handleFirestoreError(error, operationType, path) {
 }
 
 export async function saveBooking(data) {
+  if (!db) {
+    return { ok: false, message: 'Firebase database client not initialized.' };
+  }
   try {
-    const colRef = collection(db, 'bookings');
-    const docRef = await addDoc(colRef, {
+    const colRef = db.collection('bookings');
+    const docRef = await colRef.add({
       ...data,
       createdAt: new Date().toISOString()
     });
@@ -60,9 +69,12 @@ export async function saveBooking(data) {
 }
 
 export async function saveOrder(data) {
+  if (!db) {
+    return { ok: false, message: 'Firebase database client not initialized.' };
+  }
   try {
-    const colRef = collection(db, 'orders');
-    const docRef = await addDoc(colRef, {
+    const colRef = db.collection('orders');
+    const docRef = await colRef.add({
       ...data,
       createdAt: new Date().toISOString()
     });
@@ -74,9 +86,12 @@ export async function saveOrder(data) {
 }
 
 export async function saveContact(data) {
+  if (!db) {
+    return { ok: false, message: 'Firebase database client not initialized.' };
+  }
   try {
-    const colRef = collection(db, 'contacts');
-    const docRef = await addDoc(colRef, {
+    const colRef = db.collection('contacts');
+    const docRef = await colRef.add({
       ...data,
       createdAt: new Date().toISOString()
     });

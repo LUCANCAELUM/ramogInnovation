@@ -1,4 +1,5 @@
-import { initBiomedicalScene } from './scene3d.js';
+import { initBiomedicalScene } from './scene3d.js?v=4';
+import { initKitTelemetry } from './telemetry.js?v=5';
 
 const GALLERY_SLIDES = [
   {
@@ -56,14 +57,41 @@ const MODE_TITLES = {
   sensor: 'Bio-Sensor Array Prototype'
 };
 
-const sceneCtrl = initBiomedicalScene({
-  container: mount,
-  fallbackEl,
-  onPartInspect: ({ label, spec }) => {
-    if (inspectLabel) inspectLabel.textContent = label;
-    if (inspectSpec) inspectSpec.textContent = spec;
-  }
-});
+let sceneCtrl = null;
+try {
+  sceneCtrl = initBiomedicalScene({
+    container: mount,
+    fallbackEl,
+    onPartInspect: ({ label, spec }) => {
+      if (inspectLabel) inspectLabel.textContent = label;
+      if (inspectSpec) inspectSpec.textContent = spec;
+    },
+    onWebGLStatus: (ok) => {
+      if (!ok && fallbackEl) fallbackEl.hidden = false;
+    }
+  });
+} catch {
+  if (fallbackEl) fallbackEl.hidden = false;
+}
+
+// Initialize Biomedical Innovation Kit Live D3 Telemetry
+try {
+  initKitTelemetry({
+    chartMount: document.getElementById('telemetryChartMount'),
+    tooltipEl: document.getElementById('telemetryTooltip'),
+    statusEl: document.getElementById('telemetryStatus'),
+    toggleBtn: document.getElementById('telemetryToggleBtn'),
+    resetBtn: document.getElementById('telemetryResetBtn'),
+    channelButtons: document.querySelectorAll('[data-channel]'),
+    readoutEls: {
+      absorbance: document.getElementById('readoutAbs'),
+      temperature: document.getElementById('readoutTemp'),
+      impedance: document.getElementById('readoutImp')
+    }
+  });
+} catch {
+  // Telemetry falls back gracefully if chart container is absent
+}
 
 // Collapsible Bottom Control Dock
 const dockWrapper = document.getElementById('dockWrapper');

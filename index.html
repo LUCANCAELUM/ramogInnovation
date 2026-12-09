@@ -8,15 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=3" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "./vendor/three/build/three.module.js",
-        "three/addons/": "./vendor/three/examples/jsm/"
-      }
-    }
-  </script>
+  <link rel="stylesheet" href="./styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -220,6 +212,68 @@
               <button type="button" class="btn-secondary" data-inspect="sensor">Inspect in 3D</button>
             </div>
           </article>
+        </div>
+
+        <!-- Biomedical Innovation Kit Live Sensor Telemetry -->
+        <div class="card telemetry-panel" id="kitTelemetryPanel">
+          <div class="telemetry-header">
+            <div>
+              <div class="meta-line telemetry-meta">
+                <span>Biomedical Innovation Kit</span>
+                <span aria-hidden="true">·</span>
+                <span>13.56 MHz Simulated Sensor Feed</span>
+                <span aria-hidden="true">·</span>
+                <span id="telemetryStatus" class="telemetry-state live">● Live Stream</span>
+              </div>
+              <h3>Live Chamber &amp; Optical Sensor Telemetry</h3>
+            </div>
+
+            <div class="telemetry-controls">
+              <div class="segmented" role="tablist" aria-label="Telemetry channels">
+                <button type="button" class="seg-btn active" data-channel="all">All</button>
+                <button type="button" class="seg-btn" data-channel="absorbance">Absorbance</button>
+                <button type="button" class="seg-btn" data-channel="temperature">Temp</button>
+                <button type="button" class="seg-btn" data-channel="impedance">Impedance</button>
+              </div>
+              <button type="button" class="btn-secondary btn-sm" id="telemetryToggleBtn">Pause</button>
+              <button type="button" class="btn-secondary btn-sm" id="telemetryResetBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="telemetry-readouts">
+            <div class="readout-box">
+              <span class="readout-label">Optical Absorbance (488 nm)</span>
+              <div class="readout-val">
+                <span id="readoutAbs" class="mono-num">0.542</span>
+                <span class="readout-unit">AU</span>
+              </div>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Chamber Thermal Stability</span>
+              <div class="readout-val">
+                <span id="readoutTemp" class="mono-num">37.00</span>
+                <span class="readout-unit">°C</span>
+              </div>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Fluidic Impedance</span>
+              <div class="readout-val">
+                <span id="readoutImp" class="mono-num">14.50</span>
+                <span class="readout-unit">kΩ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-chart-wrap">
+            <div id="telemetryChartMount" class="telemetry-chart-mount"></div>
+            <div id="telemetryTooltip" class="telemetry-tooltip" hidden></div>
+          </div>
+
+          <div class="telemetry-legend">
+            <span class="legend-item"><i class="legend-swatch abs"></i>Optical Absorbance (AU, left axis)</span>
+            <span class="legend-item"><i class="legend-swatch temp"></i>Chamber Temperature (°C, right axis)</span>
+            <span class="legend-item"><i class="legend-swatch imp"></i>Fluidic Impedance (kΩ, normalized)</span>
+          </div>
         </div>
       </div>
     </section>
@@ -523,7 +577,7 @@
     <div class="shell footer-inner">
       <div>
         <div class="footer-brand">Ramogi Innovations</div>
-        <p class="footer-copy">© 2025 Ramogi Innovations. All rights reserved. Designed by Paschal Wandera.</p>
+        <p class="footer-copy">© 2025 Ramogi Innovations. All rights reserved. Designed by Paschal Wandera · Associate Designer: Byron Oyoo.</p>
       </div>
 
       <div class="footer-links">
@@ -642,6 +696,7 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=3"></script>
+  <script src="./js/d3/d3.min.js?v=5"></script>
+  <script type="module" src="./js/app.js?v=5"></script>
 </body>
 </html>

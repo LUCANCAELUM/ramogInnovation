@@ -17,9 +17,6 @@ const orders = [];
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve Three.js ES modules locally (zero external CDN dependency)
-app.use('/vendor/three', express.static(path.join(__dirname, 'node_modules/three')));
-
 // Converted from booking.php
 function handleBooking(req, res) {
   const name = (req.body?.name ?? '').toString().trim();

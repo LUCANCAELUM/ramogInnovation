@@ -1210,6 +1210,203 @@ select {
   color: var(--text-secondary);
 }
 
+/* Biomedical Innovation Kit Live Telemetry Console */
+.telemetry-panel {
+  margin-top: 24px;
+  padding: 24px 28px;
+}
+
+.telemetry-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.telemetry-meta {
+  margin-bottom: 6px;
+}
+
+.telemetry-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.telemetry-state {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.telemetry-state.live {
+  color: var(--status-ok);
+}
+
+.telemetry-state.paused {
+  color: #f59e0b;
+}
+
+.telemetry-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-sm {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 0.78rem;
+}
+
+.telemetry-readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px 0;
+  margin-bottom: 16px;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.readout-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.readout-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.readout-val {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout-val .mono-num {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-left: 0;
+}
+
+.readout-unit {
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+}
+
+.telemetry-chart-wrap {
+  position: relative;
+  width: 100%;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 8px 4px 4px;
+}
+
+.telemetry-chart-mount {
+  width: 100%;
+  height: 270px;
+}
+
+.telemetry-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.telemetry-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 10;
+  min-width: 172px;
+  background-color: rgba(13, 19, 32, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.75rem;
+}
+
+.telemetry-tooltip[hidden] {
+  display: none;
+}
+
+.tt-time {
+  color: var(--text-muted);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 3px;
+}
+
+.tt-k.abs {
+  color: #22d3ee;
+}
+
+.tt-k.temp {
+  color: #34d399;
+}
+
+.tt-k.imp {
+  color: #fbbf24;
+}
+
+.tt-v {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.telemetry-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 2.5px;
+  border-radius: 2px;
+}
+
+.legend-swatch.abs {
+  background-color: #06b6d4;
+}
+
+.legend-swatch.temp {
+  background-color: #10b981;
+}
+
+.legend-swatch.imp {
+  background-color: #f59e0b;
+}
+
 @media (max-width: 1024px) {
   .hero-grid,
   .research-layout,
@@ -1233,8 +1430,17 @@ select {
   }
 
   .products-grid,
-  .team-grid {
+  .team-grid,
+  .telemetry-readouts {
     grid-template-columns: 1fr;
+  }
+
+  .telemetry-panel {
+    padding: 18px;
+  }
+
+  .telemetry-chart-mount {
+    height: 230px;
   }
 
   .stage-card {

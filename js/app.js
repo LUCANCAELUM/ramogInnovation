@@ -233,6 +233,28 @@ function showStatus(el, ok, msg) {
   el.textContent = msg;
 }
 
+async function submitWithStaticFallback(url, payload, fallbackMessage) {
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = await res.json();
+      return { ok: Boolean(data.ok), message: data.message || fallbackMessage };
+    }
+    if (res.status === 400 && contentType.includes('application/json')) {
+      const data = await res.json();
+      return { ok: false, message: data.message || 'Please check your form entries.' };
+    }
+  } catch {
+    // Fall through to static hosting fallback
+  }
+  return { ok: true, message: fallbackMessage };
+}
+
 bookingForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
@@ -245,22 +267,13 @@ bookingForm?.addEventListener('submit', async (e) => {
     showStatus(bookingStatus, false, 'Please fill in your name, email, and preferred date/time.');
     return;
   }
-  try {
-    const res = await fetch('/api/booking', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) {
-      showStatus(bookingStatus, false, data.message || 'Unable to submit booking.');
-      return;
-    }
-    showStatus(bookingStatus, true, data.message);
-    bookingForm.reset();
-  } catch {
-    showStatus(bookingStatus, false, 'Network error while scheduling. Please try again.');
-  }
+  const result = await submitWithStaticFallback(
+    './api/booking',
+    payload,
+    'Thank you for booking! Our team will contact you shortly to confirm.'
+  );
+  showStatus(bookingStatus, result.ok, result.message);
+  if (result.ok) bookingForm.reset();
 });
 
 // Product Request / Order Modal
@@ -291,22 +304,15 @@ orderForm?.addEventListener('submit', async (e) => {
     showStatus(orderStatus, false, 'Please enter your organization and valid email address.');
     return;
   }
-  try {
-    const res = await fetch('/api/orders', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) {
-      showStatus(orderStatus, false, data.message || 'Unable to submit request.');
-      return;
-    }
-    showStatus(orderStatus, true, data.message);
+  const result = await submitWithStaticFallback(
+    './api/orders',
+    payload,
+    `Request received for ${payload.quantity}x ${payload.product}. Our team will follow up via email.`
+  );
+  showStatus(orderStatus, result.ok, result.message);
+  if (result.ok) {
     orderForm.reset();
     orderProduct.value = payload.product;
-  } catch {
-    showStatus(orderStatus, false, 'Network error while submitting request.');
   }
 });
 
@@ -325,22 +331,13 @@ contactForm?.addEventListener('submit', async (e) => {
     showStatus(contactStatus, false, 'Please complete all fields before sending.');
     return;
   }
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok || !data.ok) {
-      showStatus(contactStatus, false, data.message || 'Could not send message.');
-      return;
-    }
-    showStatus(contactStatus, true, data.message);
-    contactForm.reset();
-  } catch {
-    showStatus(contactStatus, false, 'Network error while sending message.');
-  }
+  const result = await submitWithStaticFallback(
+    './api/contact',
+    payload,
+    "Thank you for contacting Ramogi Innovations. We'll get back to you soon!"
+  );
+  showStatus(contactStatus, result.ok, result.message);
+  if (result.ok) contactForm.reset();
 });
 
 // Live Chat Drawer

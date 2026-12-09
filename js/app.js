@@ -301,7 +301,11 @@ bookingForm?.addEventListener('submit', async (e) => {
     'Thank you for booking! Our team will contact you shortly to confirm.'
   );
   showStatus(bookingStatus, result.ok, result.message);
-  if (result.ok) bookingForm.reset();
+  if (result.ok) {
+    alert(result.message);
+    bookingForm.reset();
+    closeModal(bookingModal);
+  }
 });
 
 // Product Request / Order Modal
@@ -339,8 +343,9 @@ orderForm?.addEventListener('submit', async (e) => {
   );
   showStatus(orderStatus, result.ok, result.message);
   if (result.ok) {
+    alert(result.message);
     orderForm.reset();
-    orderProduct.value = payload.product;
+    closeModal(orderModal);
   }
 });
 
@@ -365,7 +370,10 @@ contactForm?.addEventListener('submit', async (e) => {
     "Thank you for contacting Ramogi Innovations. We'll get back to you soon!"
   );
   showStatus(contactStatus, result.ok, result.message);
-  if (result.ok) contactForm.reset();
+  if (result.ok) {
+    alert(result.message);
+    contactForm.reset();
+  }
 });
 
 // Live Chat Drawer

@@ -450,7 +450,6 @@ export function initBiomedicalScene({
     bevelSegments: 4
   });
   baseGeo.rotateX(-Math.PI / 2);
-  baseGeo.computeTangents();
   disposableGeos.push(baseGeo);
   const baseMesh = new THREE.Mesh(baseGeo, chassisMat);
   baseMesh.position.y = 0.06;

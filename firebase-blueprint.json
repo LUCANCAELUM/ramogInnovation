@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Booking": {
+      "description": "Meeting and discovery call bookings",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "datetime": { "type": "string" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Order": {
+      "description": "Hardware and innovation kit unit requests",
+      "properties": {
+        "id": { "type": "string" },
+        "product": { "type": "string", "maxLength": 100 },
+        "organization": { "type": "string", "maxLength": 150 },
+        "email": { "type": "string", "maxLength": 150 },
+        "quantity": { "type": "number" },
+        "createdAt": { "type": "string" }
+      }
+    },
+    "Contact": {
+      "description": "Direct contact form submissions",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "message": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "paths": {
+      "/bookings/{bookingId}": {
+        "entity": "Booking",
+        "allow": {
+          "create": "request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100 && request.resource.data.email is string && request.resource.data.email.size() <= 150",
+          "read": "true",
+          "update": "false",
+          "delete": "false"
+        }
+      },
+      "/orders/{orderId}": {
+        "entity": "Order",
+        "allow": {
+          "create": "request.resource.data.product is string && request.resource.data.product.size() > 0 && request.resource.data.email is string && request.resource.data.email.size() <= 150",
+          "read": "true",
+          "update": "false",
+          "delete": "false"
+        }
+      },
+      "/contacts/{contactId}": {
+        "entity": "Contact",
+        "allow": {
+          "create": "request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 100 && request.resource.data.email is string && request.resource.data.message is string && request.resource.data.message.size() <= 1000",
+          "read": "true",
+          "update": "false",
+          "delete": "false"
+        }
+      }
+    }
+  }
+}

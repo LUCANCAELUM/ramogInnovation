@@ -1,5 +1,9 @@
 import { initBiomedicalScene } from './scene3d.js?v=4';
 import { initKitTelemetry } from './telemetry.js?v=5';
+import { testFirestoreConnection, saveBooking, saveOrder, saveContact } from './firebase.js';
+
+// Test Firestore connection on startup
+testFirestoreConnection();
 
 const GALLERY_SLIDES = [
   {
@@ -261,28 +265,6 @@ function showStatus(el, ok, msg) {
   el.textContent = msg;
 }
 
-async function submitWithStaticFallback(url, payload, fallbackMessage) {
-  try {
-    const res = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-    const contentType = res.headers.get('content-type') || '';
-    if (res.ok && contentType.includes('application/json')) {
-      const data = await res.json();
-      return { ok: Boolean(data.ok), message: data.message || fallbackMessage };
-    }
-    if (res.status === 400 && contentType.includes('application/json')) {
-      const data = await res.json();
-      return { ok: false, message: data.message || 'Please check your form entries.' };
-    }
-  } catch {
-    // Fall through to static hosting fallback
-  }
-  return { ok: true, message: fallbackMessage };
-}
-
 bookingForm?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const payload = {
@@ -295,14 +277,11 @@ bookingForm?.addEventListener('submit', async (e) => {
     showStatus(bookingStatus, false, 'Please fill in your name, email, and preferred date/time.');
     return;
   }
-  const result = await submitWithStaticFallback(
-    './api/booking',
-    payload,
-    'Thank you for booking! Our team will contact you shortly to confirm.'
-  );
-  showStatus(bookingStatus, result.ok, result.message);
+  const result = await saveBooking(payload);
+  const msg = result.ok ? 'Thank you for booking! Our team will contact you shortly to confirm.' : result.message;
+  showStatus(bookingStatus, result.ok, msg);
   if (result.ok) {
-    alert(result.message);
+    alert(msg);
     bookingForm.reset();
     closeModal(bookingModal);
   }
@@ -336,14 +315,11 @@ orderForm?.addEventListener('submit', async (e) => {
     showStatus(orderStatus, false, 'Please enter your organization and valid email address.');
     return;
   }
-  const result = await submitWithStaticFallback(
-    './api/orders',
-    payload,
-    `Request received for ${payload.quantity}x ${payload.product}. Our team will follow up via email.`
-  );
-  showStatus(orderStatus, result.ok, result.message);
+  const result = await saveOrder(payload);
+  const msg = result.ok ? `Request received for ${payload.quantity}x ${payload.product}. Our team will follow up via email.` : result.message;
+  showStatus(orderStatus, result.ok, msg);
   if (result.ok) {
-    alert(result.message);
+    alert(msg);
     orderForm.reset();
     closeModal(orderModal);
   }
@@ -364,17 +340,15 @@ contactForm?.addEventListener('submit', async (e) => {
     showStatus(contactStatus, false, 'Please complete all fields before sending.');
     return;
   }
-  const result = await submitWithStaticFallback(
-    './api/contact',
-    payload,
-    "Thank you for contacting Ramogi Innovations. We'll get back to you soon!"
-  );
-  showStatus(contactStatus, result.ok, result.message);
+  const result = await saveContact(payload);
+  const msg = result.ok ? "Thank you for contacting Ramogi Innovations. We'll get back to you soon!" : result.message;
+  showStatus(contactStatus, result.ok, msg);
   if (result.ok) {
-    alert(result.message);
+    alert(msg);
     contactForm.reset();
   }
 });
+
 
 // Live Chat Drawer
 const chatModal = document.getElementById('chatModal');

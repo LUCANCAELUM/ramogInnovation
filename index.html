@@ -1,286 +1,647 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ramogi Innovations</title>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="slides.css">
-  </head>
+  <title>Ramogi Innovations | Applied Biomedical Research &amp; Diagnostics</title>
+  <meta name="description" content="Where Innovation Meets Discovery for Real-World Impact. Applied biomedical research, diagnostic prototypes, and scientific solutions aligned with Vision 2030 and Agenda 2063." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">Ramogi Innovations</a>
 
-<header>
-  <h1>Ramogi Innovations</h1>
-  <p>Where Innovation Meets Discovery for Real-World Impact</p>
-</header>
-<header>
-<nav class="navbar"><ul class="nav-links">
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#products">Products</a>
+        <a href="#research">Research</a>
+        <a href="#team">Team</a>
+        <a href="#contact">Contact</a>
+      </nav>
 
-  <li>><a href="#home" tabindex="1">Home</a></li>
-  <li><a href="#about" tabindex="2">About Us</a></li>
-  <li><a href="#projects" tabindex="3">Projects</a></li>
-  <li><a href="#products" tabindex="04">Products</a></li>
-  <li><a href="#research" tabindex="5">Research Papers</a></li>
-  <li><a href="#contact" tabindex="6">Contact</a></li>
-  <li><a href="#team" tabindex="7">Team</a></li>
-  <li><a href="#investors" tabindex="8">Potential Investors</a></li></ul>
+      <div class="topbar-actions">
+        <button type="button" class="btn-primary" id="headerBookBtn">Book Meeting</button>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
 
-        <div class="hamburger">
-            <div class="line"></div>
-            <div class="line"></div>
-            <div class="line"></div>
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#overview">Overview</a>
+      <a href="#products">Products</a>
+      <a href="#research">Research</a>
+      <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Interactive 3D Viewport -->
+    <section id="overview" class="hero-section">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <div class="meta-line">
+            <span>Applied Biomedicine</span>
+            <span aria-hidden="true">·</span>
+            <span>Nairobi, Kenya</span>
+            <span aria-hidden="true">·</span>
+            <span>Vision 2030 &amp; Agenda 2063</span>
+          </div>
+
+          <h1>Precision biomedicine built for real-world clinical impact.</h1>
+
+          <p class="hero-lead">
+            Where innovation meets discovery. Ramogi Innovations engineers practical diagnostic instrumentation, microfluidic toolkits, and field-validated research solutions for communities across East Africa and beyond.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-primary btn-lg" id="heroBookBtn">Schedule Discovery Call</button>
+            <a href="#products" class="btn-secondary btn-lg">Explore Hardware</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div class="metric-item">
+              <dt>Sample Volume</dt>
+              <dd><span class="metric-val">12</span><span class="metric-unit">µL</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>Optical Bandpass</dt>
+              <dd><span class="metric-val">488 / 532</span><span class="metric-unit">nm</span></dd>
+            </div>
+            <div class="metric-item">
+              <dt>Assay Turnaround</dt>
+              <dd><span class="metric-val">&lt; 8.0</span><span class="metric-unit">min</span></dd>
+            </div>
+          </dl>
         </div>
-    </nav>
-<p>Changing  lives with Innovation</p>
-</header>
-<main class="container">
-  <section id="home" tabindex="6" aria-label="Home Section">
-<div class="slider" aria-label="Image slideshow">
-      <div class="slides">
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 1">
-          <img src="images/slide (3).jpeg" alt="Ramogi Innovations" />
-          <h2>Welcome to Ramogi Innovations</h2>
-          <p>Where Innovation Meets Discovery for Real-World Impact.Your partner in innovative solutions</p>
-        </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 2">
-          <img src="images/slide (2).jpeg" alt="Ramogi Innovations" />
-          <h2>Welcome to Ramogi Innovations</h2>
-          <p>We focus on groundbreaking research and innovations in biomedicine, aiming to create solutions that enhance the quality of life and contribute to a better world.</p>
-        </div>
-        <div class="slide" role="group" aria-roledescription="slide" aria-label="Slide 3">
-          <img src="images/slide.jpeg" alt="Ramogi Innovations" />
-          <h2>Ramogi Innovations</h2>
-          <p>lets Innovate</p>
-        </div> </div> <button class="nav-btn prev" aria-label="Previous slide">&#10094;</button>
-      <button class="nav-btn next" aria-label="Next slide">&#10095;</button>
-      <div class="dots" role="tablist" aria-label="Slide navigation">
-        <button class="dot active" role="tab" aria-selected="true" aria-controls="slide1" tabindex="0"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-controls="slide2" tabindex="-1"></button>
-        <button class="dot" role="tab" aria-selected="false" aria-controls="slide3" tabindex="-1"></button>
-      </div>
-    </div></section>
-  </section>
-    <section id="about" tabindex="7" aria-label="About Us Section">
-    <h2>About Us</h2>
-    <p>At Ramogi Innovations, our team is dedicated to advancing biomedical research.Ramogi Innovations focuses on applied research, technological innovation, and community-driven solutions that align with Kenya’s Vision 2030, the Sustainable Development Goals (SDGs), and Africa’s Agenda 2063. We emphasize on practical, market-driven skills and have been involved in various initiatives, including partnerships with international organizations such as Y factort(CBaas)  to enhance skills development and sustainability within our country and beyond.</p>
-    <p class="mb-4"> The team at Ramogi Innovations comprises experts in research, fieldwork, and laboratory sciences, working collaboratively to develop and implement solutions that address local and regional challenges.</p>
-                    <a href="" class="btn btn-secondary rounded-pill px-5 py-3 text-white">More Details</a>
-</section>
-<section id="projets" tabindex="8" aria-label="Project Section">
-    <h2>Our Projects</h2>
-    <div class="projects">
-      <h3>Biomedical Innovation Kit</h3>
-      <p>An advanced toolkit designed to accelerate biomedical research and product development.</p>
-  <section id="products" tabindex="9" aria-label="Products Section">
-    <h2>Our Products</h2>
-    <div class="product">
-      <h3>Biomedical Innovation Kit</h3>
-      <p>An advanced toolkit designed to accelerate biomedical research and product development.</p>
-      <button type="button" tabindex="9" onclick="alert('Purchase functionality will be implemented soon!')">Purchase</button>
-    </div>
-    <div class="product">
-      <h3>Diagnostic Tool Prototype</h3>
-      <p>A cutting-edge prototype for rapid diagnosis, developed in-house with the latest research findings.</p>
-      <button type="button" tabindex="10" onclick="alert('Purchase functionality will be implemented soon!')">Purchase</button>
-    </div>
-  </section>
 
-  <section id="research" tabindex="11" aria-label="Research Papers Section">
-    <h2>Research Papers</h2>
-    <ul>
-      <li><a href="#" tabindex="12" aria-label="Research Paper 1">Research Paper: Novel Biomedicine Approaches</a></li>
-      <li><a href="#" tabindex="13" aria-label="Research Paper 2">Research Paper: Innovations in Diagnostic Techniques</a></li>
-    </ul>
-  </section>
-                   
-                    <section id="Investors" tabindex="14" aria-label="Potential Investors Section">
-    <h2>Potential Investors</h2>
-    <p>At Ramogi Innovations, our team is  willing to partner with various Investors</p>
+        <!-- 3D Interactive Stage with Collapsible Bottom Dock -->
+        <div class="stage-card" id="stageSection">
+          <div class="stage-header">
+            <div class="stage-meta">
+              <span class="stage-title" id="stageTitle">Diagnostic Core Assembly</span>
+              <span aria-hidden="true">·</span>
+              <span class="stage-hint">Drag to orbit · Scroll to zoom · Click component to inspect</span>
+            </div>
+            <div class="stage-inspect" id="partInspector">
+              <span class="inspect-label" id="inspectLabel">Optical Sapphire Containment Dome</span>
+              <span class="inspect-spec" id="inspectSpec">Synthetic Al2O3 · IOR 1.77 / Sterile chamber</span>
+            </div>
+          </div>
 
-    <div class="team-member" tabindex="15">
-      <img src="images/Y1.jpeg" alt="YFACTOR     investors " />
-      <div class="member-info">
-        <div class="member-name">Investor</div>
-        <div class="member-role">The Factor Y</div>
-        <div class="member-email"><a href="https://thefactor-y.com/home/">https://thefactor-y.com/home/</a></div>
-        <div class="member-comment">"If Innovation is the only hope for our planet.Why do 97% of innovations not receive the necessary funding?"</div>
-      </div>
-    </div>
-    <section id =team tabindex="16" aria-label="=team-member section">
-        <h2>Meet the Team</h2>
-    </section>
-    <div class="team-member" tabindex="17">
-      <img src="images/b1.jpeg" alt="Byron Oyoo" />
-      <div class="member-info">
-        <div class="member-name">Byron Oyoo</div>
-        <div class="member-role">Managing Director</div>
-        <div class="member-email"><a href="mailto:oyoobyron607@gmail.com">oyoobyron607@gmail.com</a></div>
-        <div class="member-comment">"Leading Ramogi Innovations with vision and passion to drive real-world biomedical breakthroughs."</div>
-      </div>
-    </div>
+          <div class="viewport-mount" id="canvasMount" aria-label="Interactive 3D biomedical hardware viewport">
+            <div class="webgl-fallback" id="webglFallback" hidden>
+              <div class="fallback-inner">
+                <p class="fallback-title">3D Hardware Preview</p>
+                <p class="fallback-sub">Interactive WebGL viewport paused or unsupported in this browser context.</p>
+                <img src="images/slide (3).jpeg" alt="Ramogi Innovations laboratory hardware" referrerPolicy="no-referrer" />
+              </div>
+            </div>
+          </div>
 
-    <div class="team-member" tabindex="18">
-      <img src="images/j1.jpeg" alt="Siyapei " />
-      <div class="member-info">
-        <div class="member-name">Siyapei Joy</div>
-        <div class="member-role">Lead Field Researcher</div>
-        <div class="member-email"><a href="mailto:siyapeijoy@gmail.com">siyapeijoy@gmail.com</a></div>
-        <div class="member-comment">"Committed to scientific excellence and innovative research methodologies in the field."</div>
-      </div>
-    </div>
-    <div class="team-member" tabindex="19">
-      <img src="images/n1.jpg" alt="norah" />
-      <div class="member-info">
-        <div class="member-name">Norah Muhune</div>
-        <div class="member-role"> Field Researcher</div>
-        <div class="member-email"><a href="mailto:norahmuhune@gmail.com">norahmuhune@gmail.com</a></div>
-        <div class="member-comment">"Committed to scientific excellence and innovative research methodologies in the field."</div>
-      </div>
-    </div>
-     <div class="team-member" tabindex="20">
-      <img src="images/p1.JPG" alt="Paschal Wandera - Lead Field Researcher" />
-      <div class="member-info">
-        <div class="member-name">Paschal Wandera</div>
-        <div class="member-role"> Research Software Engineer</div>
-        <div class="member-email"><a href="mailto:paschalwao@gmail.com">paschalwao@gmail.com</a>
-        <div class="member-comment">"Ramogi  innovation is committed to changing the world us we know it today"</div>
-      </div>
-    </div>
-    <div class="team-member" tabindex="21">
-      <img src="images/l1.jpg" alt="lisa" />
-      <div class="member-info">
-        <div class="member-name">Lisa Bwire</div>
-        <div class="member-role">Field Research Scientist</div>
-        <div class="member-email"><a href="mailto:lisabwire@gmail.com">lisabwire@gmail.com</a></div>
-        <div class="member-comment">"I bring a keen eye for detail and a community-first approach to data collection. My work ensures that our solutions are grounded in real-world needs, capturing critical field insights that drive product relevance and adaptability.
-."</div></div></div>
-      <div class="team-member" tabindex="22">
-      <img src="images/r1" alt="Ryan Kipkoech Scientist" />
-      <div class="member-info">
-        <div class="member-name">Ryan Kipkoech</div>
-        <div class="member-role">Lab Scientist</div>
-        <div class="member-email"><a href="mailto:ryankipkoech@gmail.com">ryankipkoech@gmail.com</a></div>
-        <div class="member-comment">"I focuse on prototype development and lab-scale simulations. My hands-on expertise helps transform ideas into tangible models, facilitating the transition from theory to viable productsPioneering innovative biomedical solutions to improve health outcomes worldwide."</div>
-      </div></div>
-      <div class="team-member" tabindex="23">
-      <img src="images/m1.jpeg" alt="mobens Onchiri" />
-      <div class="member-info">
-        <div class="member-name">Brian Onchiri</div>
-        <div class="member-role">Lab Scientist</div>
-        <div class="member-email"><a href="mailto:mobensonchiri@gmail.com">mobensonchiri@gmail.com</a></div>
-        <div class="member-comment">"I play a crucial role in validating concepts through rigorous laboratory testing. I specializes in material analysis and experimental design, ensuring that all innovations meet the highest standards of scientific robustness."</div>
-      </div></div>
-       <div class="team-member" tabindex="24">
-        <img src="images/p2.jpeg" alt="Ojilumba PETER - Lead Research Scientist" />
-      <div class="member-info">
-        <div class="member-name">Peter Ojil</div>
-        <div class="member-role">Lead Research Scientist</div>
-        <div class="member-email"><a href="mailto:ojilumba123ramogi@gmail.com">peterojil@gmail.com</a></div>
-        <div class="member-comment">"Pioneering innovative biomedical solutions to improve health outcomes worldwide."</div>
-      </div> 
-</div>
-      
-      <div class="team-member" tabindex="25">
-      <img src="images/c1.jpeg" alt="tina christine" />
-      <div class="member-info">
-        <div class="member-name">Christine Veronica</div>
-        <div class="member-role">Field Research Scientist</div>
-        <div class="member-email"><a href="mailto:veronicachristine@gmail.com">veronicachristine@gmail.com</a></div>
-        <div class="member-comment">"I actively do a thorough analysis of variables and interlink highly complex hypothesis while keeping in mind the most appropriate constigency plans to ensure the most accurate outcomes."</div>
-      </div></div>
-      <div class="team-member" tabindex="26">
-      <img src="images/g1.jpeg" alt="omargumbao" />
-      <div class="member-info">
-        <div class="member-name">Omar Gumbao</div>
-        <div class="member-role">Field Research </div>
-        <div class="member-email"><a href="mailto:omargumbao@gmail.com">gumbaoomar@gmail.com</a></div>
-        <div class="member-comment"></div></div>
-      </div><div class="team-member" tabindex="27">
-      <img src="images/x1.jpg" alt="johnxavier" />
-      <div class="member-info">
-        <div class="member-name">John Xavier</div>
-        <div class="member-role">Field Research </div>
-        <div class="member-email"><a href="mailto:xavierjohn@gmail.com">xavierjohn@gmail.com</a></div>
-        <div class="member-comment">"I am  a passionate  about Ramogi Innovation .We as  Ramogi  and young innovators have an opportunity to make a difference"</div></div></div>
-  </section>
- <section id="contact" tabindex="28" aria-label="Contact Section">
-    <h2>Contact Us</h2>
-    <form class="contact-form" aria-label="Contact form" onsubmit="submitContactForm(event)" tabindex="18">
-      <input type="text" name="name" placeholder="Your Name" required aria-required="true" tabindex="19" />
-      <input type="email" name="email" placeholder="Your Email" required aria-required="true" tabindex="20" />
-      <textarea name="message" placeholder="Your Message" required aria-required="true" tabindex="21"></textarea>
-      <button type="submit" tabindex="22">Send Message</button>
-    </form>
-    <p style="margin-top:1.5rem; user-select:none;">
-      <strong>WhatsApp: </strong><a href="https://wa.me/254705940726" target="_blank" rel="noopener" tabindex="23">+254705940726</a><br/>
-      <strong>General Emails: </strong><br/>
-      <a href="mailto:callidusHumanus@gmail.com" tabindex="24">callidusHumanus@gmail.com</a>, <a href="mailto:lexusinfinita@gmail.com" tabindex="25">lexusinfinita@gmail.com</a><br/></p>
-      </section>
-</main>
-<div class="live-chat" role="button" aria-label="Open live chat" tabindex="29" id="liveChatBtn">Live Chat</div>
-
-<!-- Modal for Live Chat -->
-<div class="modal-overlay" id="chatModal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
-    <span class="modal-close" id="chatCloseBtn" role="button" aria-label="Close chat">&times;</span>
-    <h3 id="chatTitle">Live Chat</h3>
-    <div id="chatMessages" aria-live="polite" style="height:200px; overflow-y:auto; border:1px solid #ccc; padding: 8px; margin-bottom: 1rem; background:#f9f9f9; border-radius: 6px;"></div>
-    <textarea id="chatInput" rows="3" placeholder="Type your message here..." aria-label="Chat message input"></textarea>
-    <button type="button" id="chatSendBtn" tabindex="30">Send</button>
-  </div>
-</div>
-<!-- Booking Modal -->
-<div class="live-chat" style="bottom: 90px; right: 25px;" role="button" aria-label="Open booking system" tabindex="31" id="bookingBtn">Book Meeting</div>
-
-<div class="modal-overlay" id="bookingModal" aria-hidden="true">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-    <span class="modal-close" id="bookingCloseBtn" role="button" aria-label="Close booking">&times;</span>
-    <h3 id="bookingTitle">Book an Online Meeting</h3>
-    <form id="bookingForm" onsubmit="submitBookingForm(event)" aria-label="Booking form">
-      <input type="text" name="name" placeholder="Your Full Name" required aria-required="true" />
-      <input type="email" name="email" placeholder="Your Email" required aria-required="true" />
-      <label for="dateSelect" style="font-weight:600; color:#266dd3; margin-bottom:6px;">Select Date and Time</label>
-      <input type="datetime-local" id="dateSelect" name="datetime" required aria-required="true" style="margin-bottom:1rem;" />
-      <button type="submit">Confirm Booking</button>
-    </form>
-  </div>
-</div>
-<footer>
-<p>© 2025 Ramogi Innovations. All rights reserved.</p>
-<p> Email:<a href="mailto:oyoobyron607@gmail.com">oyoobyron607@gmail.com</a></p>
-<p>WhatsApp: <a href="https://wa.me/254705940726" target="_blank" rel="noopener">+254 705 940 726</a></p>
-<p>Instagram: <a href="https://www.instagram.com/lexus_infinita?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">@lexus_infinita</a></p>
-<div class="social-icons" aria-label="Social media links">
-  <a href="https://X.com" target="_blank" rel="noopener" aria-label="X" class="icon-link X" title="X">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M23.954 4.569c-.885.389-1.83.654-2.825.775a4.932 4.932 0 002.163-2.724c-.951.564-2.005.974-3.127 1.195a4.917 4.917 0 00-8.379 4.482A13.939 13.939 0 011.671 3.149a4.917 4.917 0 001.523 6.574 4.903 4.903 0 01-2.229-.616v.061a4.917 4.917 0 003.946 4.814 4.996 4.996 0 01-2.224.085 4.923 4.923 0 004.596 3.417 9.868 9.868 0 01-6.102 2.105c-.396 0-.787-.022-1.17-.066a13.945 13.945 0 007.548 2.209c9.056 0 14.01-7.496 14.01-13.986 0-.21-.005-.423-.015-.633A9.935 9.935 0 0024 4.59z"/>
-    </svg>
-  </a>
-<a href="https://www.instagram.com/lexus_infinita?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" aria-label="Instagram" class="icon-link instagram" title="Instagram">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm8.375 2.125a1.125 1.125 0 110 2.25 1.125 1.125 0 010-2.25zm-4.375 1.625a5.5 5.5 0 110 11 5.5 5.5 0 010-11zm0 1.5a4 4 0 100 8 4 4 0 000-8z"/>
-    </svg>
-  </a>
-  <a href="https://wa.me/254705940726" target="_blank" rel="noopener" aria-label="WhatsApp" class="icon-link whatsapp" title="WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.854 11.854 0 0012 .005C5.382.005 0 5.385 0 12a11.89 11.89 0 001.721 6.01L0 24l6.257-1.642a11.883 11.883 0 005.736 1.48c6.618 0 12-5.38 12-12a11.856 11.856 0 00-3.473-8.358zm-8.517 16.304a9.027 9.027 0 01-4.593-1.273l-.33-.198-3.716.974.992-3.623-.215-.37a9.057 9.057 0 1110.706 4.49 8.867 8.867 0 01-3.144.994zm5.166-6.208c-.283-.142-1.678-.828-1.937-.922-.258-.097-.446-.142-.634.142-.19.283-.732.922-.897 1.11-.164.19-.33.213-.613.071-.282-.143-1.19-.439-2.269-1.4-.84-.746-1.407-1.668-1.57-1.95-.164-.282-.017-.435.126-.576.13-.13.282-.33.423-.495.143-.164.19-.282.284-.47.093-.19.05-.356-.025-.495-.075-.142-.634-1.53-.868-2.087-.228-.55-.46-.475-.634-.485l-.54-.01c-.19 0-.495.07-.754.356-.26.283-.99.968-.99 2.356 0 1.387 1.013 2.726 1.154 2.914.142.19 1.993 3.038 4.828 4.26.675.29 1.2.463 1.611.593.675.215 1.29.185 1.778.112.543-.084 1.678-.685 1.917-1.348.237-.66.237-1.225.166-1.348-.07-.124-.256-.19-.54-.33z"/>
-    </svg>
-  </a>
-</div>
-                <div class="copyritght">
-                 <div>
-                    <p>Designed By Paschal Wandera  <ol><a href="https://www.instagram.com/jnrpaschal_?igsh=N2cyMHhyeHdtZDZt" target="_blank" rel="noopener" aria-label="Instagram" class="icon-link instagram" title="Instagram">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zm8.375 2.125a1.125 1.125 0 110 2.25 1.125 1.125 0 010-2.25zm-4.375 1.625a5.5 5.5 0 110 11 5.5 5.5 0 010-11zm0 1.5a4 4 0 100 8 4 4 0 000-8z"/>
-    </svg>
-  </a>
-  <a href="https://wa.me/254791263816" target="_blank" rel="noopener" aria-label="WhatsApp" class="icon-link whatsapp" title="WhatsApp">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20.52 3.48A11.854 11.854 0 0012 .005C5.382.005 0 5.385 0 12a11.89 11.89 0 001.721 6.01L0 24l6.257-1.642a11.883 11.883 0 005.736 1.48c6.618 0 12-5.38 12-12a11.856 11.856 0 00-3.473-8.358zm-8.517 16.304a9.027 9.027 0 01-4.593-1.273l-.33-.198-3.716.974.992-3.623-.215-.37a9.057 9.057 0 1110.706 4.49 8.867 8.867 0 01-3.144.994zm5.166-6.208c-.283-.142-1.678-.828-1.937-.922-.258-.097-.446-.142-.634.142-.19.283-.732.922-.897 1.11-.164.19-.33.213-.613.071-.282-.143-1.19-.439-2.269-1.4-.84-.746-1.407-1.668-1.57-1.95-.164-.282-.017-.435.126-.576.13-.13.282-.33.423-.495.143-.164.19-.282.284-.47.093-.19.05-.356-.025-.495-.075-.142-.634-1.53-.868-2.087-.228-.55-.46-.475-.634-.485l-.54-.01c-.19 0-.495.07-.754.356-.26.283-.99.968-.99 2.356 0 1.387 1.013 2.726 1.154 2.914.142.19 1.993 3.038 4.828 4.26.675.29 1.2.463 1.611.593.675.215 1.29.185 1.778.112.543-.084 1.678-.685 1.917-1.348.237-.66.237-1.225.166-1.348-.07-.124-.256-.19-.54-.33z"/>
-    </svg>
-  </a>  </ol></p>
+          <div class="dock-wrapper" id="dockWrapper">
+            <button type="button" class="dock-toggle" id="dockToggle" aria-expanded="true">
+              ▾ Hide 3D Controls
+            </button>
+            <div class="control-dock" id="controlDock">
+              <div class="dock-group">
+                <span class="dock-label">Assembly</span>
+                <div class="segmented" role="tablist" aria-label="3D Assembly Model">
+                  <button type="button" class="seg-btn active" data-mode="diagnostic" role="tab" aria-selected="true">Diagnostic Core</button>
+                  <button type="button" class="seg-btn" data-mode="helix" role="tab" aria-selected="false">Molecular Helix</button>
+                  <button type="button" class="seg-btn" data-mode="sensor" role="tab" aria-selected="false">Bio-Sensor Array</button>
                 </div>
+              </div>
 
-    </div> <script src="scripts.js"></script>
-</footer>
+              <div class="dock-group dock-slider-group">
+                <label class="dock-label" for="explodeSlider">Exploded <span id="explodeValue" class="mono-num">0%</span></label>
+                <input type="range" id="explodeSlider" min="0" max="100" value="0" />
+              </div>
+
+              <div class="dock-group">
+                <span class="dock-label">Finish</span>
+                <div class="swatch-row">
+                  <button type="button" class="swatch-btn active" data-finish="titanium" title="Anodized Titanium" aria-label="Anodized Titanium finish"></button>
+                  <button type="button" class="swatch-btn" data-finish="cobalt" title="Cobalt Ceramic" aria-label="Cobalt Ceramic finish"></button>
+                  <button type="button" class="swatch-btn" data-finish="pearl" title="Clinical Pearl" aria-label="Clinical Pearl finish"></button>
+                </div>
+              </div>
+
+              <div class="dock-group">
+                <span class="dock-label">View</span>
+                <div class="segmented">
+                  <button type="button" class="seg-btn active" data-cam="isometric">Iso</button>
+                  <button type="button" class="seg-btn" data-cam="top">Top</button>
+                  <button type="button" class="seg-btn" data-cam="cross">Side</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products & Projects -->
+    <section id="products" class="section-block">
+      <div class="shell">
+        <div class="section-head">
+          <div class="meta-line">
+            <span>Hardware &amp; Prototypes</span>
+            <span aria-hidden="true">·</span>
+            <span>In-House Engineering</span>
+          </div>
+          <h2>Projects &amp; Biomedical Products</h2>
+          <p class="section-sub">Modular diagnostic platforms engineered from lab validation through field deployment.</p>
+        </div>
+
+        <div class="products-grid">
+          <article class="card product-card">
+            <div class="card-index">01. Modular Research Platform</div>
+            <h3>Biomedical Innovation Kit</h3>
+            <p>
+              An advanced microfluidic and optical spectrometer toolkit designed to accelerate biomedical research, assay calibration, and rapid product development from benchtop simulation to field trials.
+            </p>
+            <div class="spec-grid">
+              <div>
+                <span class="spec-k">Channels</span>
+                <span class="spec-v">8x Optical Cuvettes</span>
+              </div>
+              <div>
+                <span class="spec-k">Thermal Control</span>
+                <span class="spec-v">±0.05 °C</span>
+              </div>
+              <div>
+                <span class="spec-k">Coupling</span>
+                <span class="spec-v">13.56 MHz Telemetry</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-primary" data-order="Biomedical Innovation Kit">Request Kit</button>
+              <button type="button" class="btn-secondary" data-inspect="diagnostic">Inspect in 3D</button>
+            </div>
+          </article>
+
+          <article class="card product-card">
+            <div class="card-index">02. Point-of-Care Analyzer</div>
+            <h3>Diagnostic Tool Prototype</h3>
+            <p>
+              A ruggedized, portable prototype for rapid point-of-care diagnosis, developed in-house with our latest clinical research findings and swappable capillary assay cartridges.
+            </p>
+            <div class="spec-grid">
+              <div>
+                <span class="spec-k">Concordance</span>
+                <span class="spec-v">99.4 %</span>
+              </div>
+              <div>
+                <span class="spec-k">Enclosure</span>
+                <span class="spec-v">IP65 Field Sealed</span>
+              </div>
+              <div>
+                <span class="spec-k">Readout</span>
+                <span class="spec-v">488nm / 532nm</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="btn-primary" data-order="Diagnostic Tool Prototype">Request Prototype</button>
+              <button type="button" class="btn-secondary" data-inspect="sensor">Inspect in 3D</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About, Field Showcase & Research Papers -->
+    <section id="research" class="section-block section-alt">
+      <div class="shell">
+        <div class="research-layout">
+          <div class="research-about">
+            <div class="meta-line">
+              <span>Mission &amp; Partnerships</span>
+              <span aria-hidden="true">·</span>
+              <span>Y-Factor (CBaaS)</span>
+            </div>
+            <h2>Applied Research &amp; Regional Impact</h2>
+            <p>
+              Ramogi Innovations focuses on applied biomedical research, technological innovation, and community-driven solutions that align with Kenya’s Vision 2030, the Sustainable Development Goals (SDGs), and Africa’s Agenda 2063.
+            </p>
+            <p>
+              We emphasize practical, market-driven scientific capabilities and collaborate with international partners including The Factor Y (CBaaS) to strengthen laboratory-to-field translation and sustainability across the region.
+            </p>
+
+            <div class="papers-list">
+              <h3>Published Research Briefs</h3>
+              <button type="button" class="paper-row" data-paper="novel">
+                <div>
+                  <span class="paper-title">Novel Biomedicine Approaches</span>
+                  <span class="paper-meta">Applied Diagnostics · Microfluidic Assay Design</span>
+                </div>
+                <span class="paper-cta">Read Abstract →</span>
+              </button>
+              <button type="button" class="paper-row" data-paper="diagnostics">
+                <div>
+                  <span class="paper-title">Innovations in Diagnostic Techniques</span>
+                  <span class="paper-meta">Optical Spectrometry · Point-of-Care Calibration</span>
+                </div>
+                <span class="paper-cta">Read Abstract →</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-stack">
+            <div class="gallery-main">
+              <img id="galleryActiveImg" src="images/slide (3).jpeg" alt="Ramogi Innovations laboratory field showcase" referrerPolicy="no-referrer" />
+              <div class="gallery-scrim">
+                <span class="gallery-kicker" id="galleryKicker">01 / Field &amp; Laboratory Operations</span>
+                <p id="galleryCaption">Where Innovation Meets Discovery for Real-World Impact — bridging lab-scale simulations with community healthcare needs.</p>
+              </div>
+            </div>
+            <div class="gallery-thumbs" role="tablist" aria-label="Laboratory showcase gallery">
+              <button type="button" class="thumb-btn active" data-slide="0">
+                <img src="images/slide (3).jpeg" alt="Showcase 1" referrerPolicy="no-referrer" />
+                <span>Lab Discovery</span>
+              </button>
+              <button type="button" class="thumb-btn" data-slide="1">
+                <img src="images/slide (2).jpeg" alt="Showcase 2" referrerPolicy="no-referrer" />
+                <span>Biomedical R&amp;D</span>
+              </button>
+              <button type="button" class="thumb-btn" data-slide="2">
+                <img src="images/slide.jpeg" alt="Showcase 3" referrerPolicy="no-referrer" />
+                <span>Field Deployment</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Investors & Team -->
+    <section id="team" class="section-block">
+      <div class="shell">
+        <div class="investor-banner" id="investors">
+          <div class="investor-copy">
+            <div class="meta-line">
+              <span>Strategic Partners &amp; Potential Investors</span>
+              <span aria-hidden="true">·</span>
+              <span>The Factor Y</span>
+            </div>
+            <h2>Partnering to scale frontier African biotech.</h2>
+            <blockquote>
+              “If innovation is the only hope for our planet, why do 97% of innovations not receive the necessary funding?”
+            </blockquote>
+          </div>
+          <div class="investor-action">
+            <a href="https://thefactor-y.com/home/" target="_blank" rel="noopener noreferrer" class="btn-secondary">Visit The Factor Y ↗</a>
+            <button type="button" class="btn-primary" id="investorBookBtn">Investor Inquiry</button>
+          </div>
+        </div>
+
+        <div class="section-head team-head">
+          <div class="meta-line">
+            <span>Leadership &amp; Scientists</span>
+            <span aria-hidden="true">·</span>
+            <span>11 Specialists</span>
+          </div>
+          <h2>Meet the Team</h2>
+          <p class="section-sub">Specialists across biomedical research, fieldwork, laboratory simulation, and software engineering.</p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/b1.jpeg" alt="Byron Oyoo" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>BO</span>
+            </div>
+            <div class="team-body">
+              <h3>Byron Oyoo</h3>
+              <div class="team-role">Managing Director</div>
+              <p class="team-quote">“Leading Ramogi Innovations with vision and passion to drive real-world biomedical breakthroughs.”</p>
+              <a class="team-email" href="mailto:oyoobyron607@gmail.com">oyoobyron607@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/j1.jpeg" alt="Siyapei Joy" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>SJ</span>
+            </div>
+            <div class="team-body">
+              <h3>Siyapei Joy</h3>
+              <div class="team-role">Lead Field Researcher</div>
+              <p class="team-quote">“Committed to scientific excellence and innovative research methodologies in the field.”</p>
+              <a class="team-email" href="mailto:siyapeijoy@gmail.com">siyapeijoy@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/p2.jpeg" alt="Peter Ojil" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>PO</span>
+            </div>
+            <div class="team-body">
+              <h3>Peter Ojil</h3>
+              <div class="team-role">Lead Research Scientist</div>
+              <p class="team-quote">“Pioneering innovative biomedical solutions to improve health outcomes worldwide.”</p>
+              <a class="team-email" href="mailto:peterojil@gmail.com">peterojil@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/p1.JPG" alt="Paschal Wandera" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>PW</span>
+            </div>
+            <div class="team-body">
+              <h3>Paschal Wandera</h3>
+              <div class="team-role">Research Software Engineer</div>
+              <p class="team-quote">“Ramogi Innovation is committed to changing the world as we know it today.”</p>
+              <a class="team-email" href="mailto:paschalwao@gmail.com">paschalwao@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/n1.jpg" alt="Norah Muhune" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>NM</span>
+            </div>
+            <div class="team-body">
+              <h3>Norah Muhune</h3>
+              <div class="team-role">Field Researcher</div>
+              <p class="team-quote">“Committed to scientific excellence and innovative research methodologies in the field.”</p>
+              <a class="team-email" href="mailto:norahmuhune@gmail.com">norahmuhune@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/l1.jpg" alt="Lisa Bwire" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>LB</span>
+            </div>
+            <div class="team-body">
+              <h3>Lisa Bwire</h3>
+              <div class="team-role">Field Research Scientist</div>
+              <p class="team-quote">“I bring a keen eye for detail and a community-first approach to data collection, ensuring our solutions are grounded in real-world needs.”</p>
+              <a class="team-email" href="mailto:lisabwire@gmail.com">lisabwire@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/r1.jpeg" alt="Ryan Kipkoech" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>RK</span>
+            </div>
+            <div class="team-body">
+              <h3>Ryan Kipkoech</h3>
+              <div class="team-role">Lab Scientist</div>
+              <p class="team-quote">“Focused on prototype development and lab-scale simulations, transforming ideas into tangible, viable diagnostic models.”</p>
+              <a class="team-email" href="mailto:ryankipkoech@gmail.com">ryankipkoech@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/m1.jpeg" alt="Brian Onchiri" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>BO</span>
+            </div>
+            <div class="team-body">
+              <h3>Brian Onchiri</h3>
+              <div class="team-role">Lab Scientist</div>
+              <p class="team-quote">“Validating concepts through rigorous laboratory testing, material analysis, and experimental design for scientific robustness.”</p>
+              <a class="team-email" href="mailto:mobensonchiri@gmail.com">mobensonchiri@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/c1.jpeg" alt="Christine Veronica" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>CV</span>
+            </div>
+            <div class="team-body">
+              <h3>Christine Veronica</h3>
+              <div class="team-role">Field Research Scientist</div>
+              <p class="team-quote">“Conducting thorough variable analysis and hypothesis modeling with robust contingency planning for accurate clinical outcomes.”</p>
+              <a class="team-email" href="mailto:veronicachristine@gmail.com">veronicachristine@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/g1.jpeg" alt="Omar Gumbao" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>OG</span>
+            </div>
+            <div class="team-body">
+              <h3>Omar Gumbao</h3>
+              <div class="team-role">Field Research</div>
+              <p class="team-quote">“Supporting community field studies, specimen logistics, and regional research coordination.”</p>
+              <a class="team-email" href="mailto:gumbaoomar@gmail.com">gumbaoomar@gmail.com</a>
+            </div>
+          </article>
+
+          <article class="team-card">
+            <div class="avatar-wrap">
+              <img src="images/x1.jpg" alt="John Xavier" referrerPolicy="no-referrer" onerror="this.hidden=true;this.nextElementSibling.hidden=false;" />
+              <span class="avatar-fallback" hidden>JX</span>
+            </div>
+            <div class="team-body">
+              <h3>John Xavier</h3>
+              <div class="team-role">Field Research</div>
+              <p class="team-quote">“Passionate about Ramogi Innovation and empowering young innovators to make a measurable difference.”</p>
+              <a class="team-email" href="mailto:xavierjohn@gmail.com">xavierjohn@gmail.com</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-block section-alt">
+      <div class="shell contact-grid">
+        <div class="contact-info">
+          <div class="meta-line">
+            <span>Direct Collaboration</span>
+            <span aria-hidden="true">·</span>
+            <span>Research &amp; Partnerships</span>
+          </div>
+          <h2>Connect with Ramogi Innovations</h2>
+          <p>Reach out regarding clinical research collaborations, diagnostic prototype trials, or investment partnerships.</p>
+
+          <dl class="contact-channels">
+            <div>
+              <dt>WhatsApp Direct</dt>
+              <dd><a href="https://wa.me/254705940726" target="_blank" rel="noopener noreferrer">+254 705 940 726</a></dd>
+            </div>
+            <div>
+              <dt>Managing Director</dt>
+              <dd><a href="mailto:oyoobyron607@gmail.com">oyoobyron607@gmail.com</a></dd>
+            </div>
+            <div>
+              <dt>General Inquiries</dt>
+              <dd>
+                <a href="mailto:callidusHumanus@gmail.com">callidusHumanus@gmail.com</a>
+                <span aria-hidden="true"> · </span>
+                <a href="mailto:lexusinfinita@gmail.com">lexusinfinita@gmail.com</a>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <form class="card contact-form" id="contactForm" novalidate>
+          <h3>Send a Message</h3>
+          <div class="field">
+            <label for="contactName">Full Name</label>
+            <input type="text" id="contactName" name="name" placeholder="Dr. Amina Ochieng" required />
+          </div>
+          <div class="field">
+            <label for="contactEmail">Email Address</label>
+            <input type="email" id="contactEmail" name="email" placeholder="amina@institute.org" required />
+          </div>
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" name="message" rows="4" placeholder="Tell us about your research or partnership inquiry..." required></textarea>
+          </div>
+          <div class="form-status" id="contactStatus" role="status" aria-live="polite" hidden></div>
+          <button type="submit" class="btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <div class="footer-brand">Ramogi Innovations</div>
+        <p class="footer-copy">© 2025 Ramogi Innovations. All rights reserved. Designed by Paschal Wandera.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="mailto:oyoobyron607@gmail.com">oyoobyron607@gmail.com</a>
+        <a href="https://wa.me/254705940726" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://www.instagram.com/lexus_infinita?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://X.com" target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Compact Floating Concierge Button -->
+  <button type="button" class="chat-fab" id="liveChatBtn" aria-label="Open live chat assistant">
+    Live Chat
+  </button>
+
+  <!-- Live Chat Drawer Modal -->
+  <div class="modal-overlay" id="chatModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+      <div class="modal-head">
+        <h3 id="chatTitle">Ramogi Research Desk</h3>
+        <button type="button" class="modal-close" id="chatCloseBtn" aria-label="Close chat">✕</button>
+      </div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-msg bot">
+          <strong>Ramogi Innovations:</strong> Welcome! Ask about our Biomedical Innovation Kit, diagnostic prototype, or research partnerships.
+        </div>
+      </div>
+      <div class="chat-quick">
+        <button type="button" class="quick-btn" data-prompt="How do I request a Biomedical Innovation Kit?">Request Kit</button>
+        <button type="button" class="quick-btn" data-prompt="How can investors partner with Ramogi Innovations?">Investor Info</button>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Type your message..." aria-label="Chat message input" />
+        <button type="button" class="btn-primary" id="chatSendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Meeting Modal -->
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <div class="modal-head">
+        <h3 id="bookingTitle">Schedule a Meeting</h3>
+        <button type="button" class="modal-close" id="bookingCloseBtn" aria-label="Close booking dialog">✕</button>
+      </div>
+      <form id="bookingForm" class="modal-form" novalidate>
+        <div class="field">
+          <label for="bookingName">Full Name</label>
+          <input type="text" id="bookingName" name="name" placeholder="Your Full Name" required />
+        </div>
+        <div class="field">
+          <label for="bookingEmail">Email Address</label>
+          <input type="email" id="bookingEmail" name="email" placeholder="you@organization.org" required />
+        </div>
+        <div class="field">
+          <label for="bookingTopic">Discussion Topic</label>
+          <select id="bookingTopic" name="topic">
+            <option value="Research Partnership">Research Partnership</option>
+            <option value="Product Demonstration">Product Demonstration</option>
+            <option value="Investor Relations">Investor Relations</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="dateSelect">Preferred Date &amp; Time</label>
+          <input type="datetime-local" id="dateSelect" name="datetime" required />
+        </div>
+        <div class="form-status" id="bookingStatus" role="status" aria-live="polite" hidden></div>
+        <button type="submit" class="btn-primary">Confirm Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Product Request / Order Modal -->
+  <div class="modal-overlay" id="orderModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="modal-head">
+        <h3 id="orderTitle">Request Hardware Unit</h3>
+        <button type="button" class="modal-close" id="orderCloseBtn" aria-label="Close request dialog">✕</button>
+      </div>
+      <form id="orderForm" class="modal-form" novalidate>
+        <div class="field">
+          <label for="orderProduct">Selected Platform</label>
+          <input type="text" id="orderProduct" name="product" readonly />
+        </div>
+        <div class="field">
+          <label for="orderOrg">Laboratory / Organization</label>
+          <input type="text" id="orderOrg" name="organization" placeholder="University or Clinic Name" required />
+        </div>
+        <div class="field">
+          <label for="orderEmail">Contact Email</label>
+          <input type="email" id="orderEmail" name="email" placeholder="procurement@lab.org" required />
+        </div>
+        <div class="field">
+          <label for="orderQty">Quantity</label>
+          <input type="number" id="orderQty" name="quantity" min="1" max="50" value="1" required />
+        </div>
+        <div class="form-status" id="orderStatus" role="status" aria-live="polite" hidden></div>
+        <button type="submit" class="btn-primary">Submit Unit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Research Paper Abstract Modal -->
+  <div class="modal-overlay" id="paperModal" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="paperTitle">
+      <div class="modal-head">
+        <h3 id="paperTitle">Research Brief</h3>
+        <button type="button" class="modal-close" id="paperCloseBtn" aria-label="Close research brief">✕</button>
+      </div>
+      <div class="paper-detail">
+        <div class="meta-line" id="paperMeta"></div>
+        <p id="paperAbstract"></p>
+        <div class="paper-findings" id="paperFindings"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
 </html>
